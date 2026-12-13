@@ -22,9 +22,10 @@ type Seleccion = z.infer<typeof seleccionSchema>;
 const montoValido = (monto: string) => /^\d+(?:\.\d{3})*(?:,\d{1,2})?$/.test(monto);
 
 /** Lógica del diálogo "Registrar cobro": selección, monto, cálculo del servidor y registro. */
-export function useFormularioCobro(datos: DatosCobro, cerrar: () => void) {
+export function useFormularioCobro(datos: DatosCobro, cerrar: () => void, soloFavor = false) {
   const aviso = useRef('Cobro registrado');
-  const [montoManual, setMontoManual] = useState(false);
+  // "Pagar con saldo a favor": el monto arranca fijo en 0, así el cobro solo descuenta el saldo a favor y no pide plata.
+  const [montoManual, setMontoManual] = useState(soloFavor);
   const [mostrarFuturas, setMostrarFuturas] = useState(datos.mostrarFuturas);
   const seleccion = useForm<Seleccion>({ defaultValues: datos.inicial, resolver: zodResolver(seleccionSchema) });
   const pago = useForm<PagoInput>({ defaultValues: valoresPago({ medio: 'efectivo', monto: '0' }), resolver: zodResolver(pagoSchema) });

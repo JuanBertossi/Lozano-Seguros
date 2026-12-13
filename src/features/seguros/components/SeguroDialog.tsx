@@ -51,15 +51,12 @@ function Formulario({ id, sid, datos }: { id: string | null; sid: string | null;
               {!ed.nuevo && <div className={e.agregarSocio}><button type="button" className={e.agregarSocioLink} onClick={abrirNuevo}>＋ ¿No está? Crear socio nuevo</button></div>}
             </>}
           {ed.nuevo && <div className="mb-3"><SocioRapido elegir={ed.elegirSocio} cancelar={ed.cancelarNuevo} {...nuevoSocio} textoCrear="Crear socio" /></div>}
-          <div className={e.fila2}>
-            <label className={e.campo}>Fecha de ingreso<input type="date" {...ed.campoIngreso} /></label>
-            <label className={e.campo}>Vencimiento<input type="date" {...ed.register('venc')} /></label>
-          </div>
+          <label className={e.campo}>Vencimiento<input type="date" {...ed.register('venc')} /></label>
           <label className={e.campo}>Descripción<input placeholder="Ej: Auto Ford Ka · AB 123 CD · San Cristóbal" {...ed.register('desc')} /></label>
           <label className={e.campo}>Valor total<input className={e.entradaNegrita} inputMode="decimal" {...ed.campoValor} /></label>
           <span className={e.rotulo}>Cómo lo va a pagar</span>
           <div className={e.opciones}>{[['contado','Contado'],['3','3 cuotas'],['6','6 cuotas'],['12','12 cuotas']].map(([plan,nombrePlan]) => <label key={plan} className={e.opcion}><input type="radio" value={plan} {...ed.register('plan')} />{nombrePlan}</label>)}</div>
-          {id && <p className={e.nota}>Los pagos se marcan con “Registrar pago” o tocando cada cuota. Si cambiás valor, plan o fecha de ingreso, se rearman las cuotas (las pagadas quedan).</p>}
+          {id && <p className={e.nota}>Los pagos se marcan con “Registrar pago” o tocando cada cuota. Si cambiás valor o plan, se rearman las cuotas (las pagadas quedan).</p>}
           {ed.errores.map((error, indice) => error?.message && <p key={indice} role="alert" className={e.aviso}>{error.message}</p>)}
         </div>
         <div className={e.pie}>

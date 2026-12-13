@@ -45,6 +45,7 @@ export function useDetalleSocio(socioId: string) {
     mensaje: error instanceof Error ? error.message : 'Cargando movimientos…',
     anulacion,
     filtrar: (nuevo: FiltroMovimientos) => elegirFiltro(nuevo),
+    verDetalle: (ref: Referencia) => abrir({ tipo: 'detalleMovimiento', sid: socioId, ref: ref.join('|') }),
     cobrar: (ref: Referencia) => abrir({ tipo: 'cobro', sid: socioId, solo: ref.join('|') }),
     editar,
     editarCobro: (id: string) => abrir({ tipo: 'editarCobro', id }),

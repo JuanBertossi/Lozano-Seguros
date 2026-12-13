@@ -19,8 +19,9 @@ export type Dialogo =
   | { tipo: 'toto'; id?: string; fecha?: string }
   | { tipo: 'pagoToto'; id: string }
   | { tipo: 'whatsapp'; sid: string }
+  | { tipo: 'detalleMovimiento'; sid: string; ref: string }
   | { tipo: 'editarPago'; juego: 'q6' | 'lot' | 'quiniela'; id: string }
-  | { tipo: 'cobro'; sid: string; solo?: string }
+  | { tipo: 'cobro'; sid: string; solo?: string; conFavor?: boolean }
   | { tipo: 'editarCobro'; id: string };
 
 interface Dialogos {

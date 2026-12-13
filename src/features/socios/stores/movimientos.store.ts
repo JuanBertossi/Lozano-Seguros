@@ -9,6 +9,6 @@ interface FiltroDetalle {
 
 // `F.detF` de la maqueta: el filtro del historial se conserva al cambiar de pestaña o de socio.
 export const useFiltroMovimientos = create<FiltroDetalle>((set) => ({
-  filtro: 'todo',
+  filtro: 'debe',
   elegir: (filtro) => set({ filtro }),
 }));

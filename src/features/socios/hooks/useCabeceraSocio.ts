@@ -35,6 +35,7 @@ export function useCabeceraSocio(socioId: string) {
     mensaje: error instanceof Error ? error.message : 'Cargando socio…',
     volver: () => navegar('socios'),
     cobrar: () => abrir({ tipo: 'cobro', sid: socioId }),
+    pagarConFavor: () => abrir({ tipo: 'cobro', sid: socioId, conFavor: true }),
     editar: () => abrir({ tipo: 'socio', id: socioId }),
     pdf: () => void pdfSocio(socioId, false),
     cambiarTab: (id: TabSocio) => elegirTabSocio(id),

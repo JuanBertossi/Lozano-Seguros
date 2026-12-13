@@ -69,12 +69,6 @@ export function useEdicionSeguro(id: string | null, sid: string | null, datos: F
     if (evento.target.value === '__new') { setNuevo(true); setValue('sid', ''); return; }
     void campoSocio.onChange(evento);
   }
-  // Al cambiar la fecha de ingreso el vencimiento se sugiere a 12 meses, como en la maqueta.
-  const campoIngreso = register('ingreso');
-  function cambiarIngreso(evento: ChangeEvent<HTMLInputElement>) {
-    void campoIngreso.onChange(evento);
-    if (evento.target.value) setValue('venc', sumarMeses(evento.target.value, 12));
-  }
   const campoValor = register('valor');
   function cambiarValor(evento: ChangeEvent<HTMLInputElement>) {
     const entrada = evento.currentTarget;
@@ -98,7 +92,8 @@ export function useEdicionSeguro(id: string | null, sid: string | null, datos: F
     if (monto > 0) setValue('valor', numeroEditable(monto), { shouldValidate: true });
   }
   function guardar(valores: SeguroInput) {
-    void operacion.enviar({ p_accion: id ? 'editar' : 'crear', p_id: id, p_datos: { ...valores, valor: leerMonto(valores.valor) } });
+    // La fecha de ingreso ya no se carga a mano: un seguro nuevo ingresa hoy y uno existente conserva la suya.
+    void operacion.enviar({ p_accion: id ? 'editar' : 'crear', p_id: id, p_datos: { ...valores, ingreso: id ? valores.ingreso : hoy(), valor: leerMonto(valores.valor) } });
   }
   function eliminar() {
     if (id && confirm('¿Eliminar?')) void operacion.enviar({ p_accion: 'eliminar', p_id: id, p_datos: {} });
@@ -106,7 +101,6 @@ export function useEdicionSeguro(id: string | null, sid: string | null, datos: F
   return {
     register, errores: Object.values(errors), operacion, socios, socio, socioFijo, nuevo, cerrar, elegirSocio, eliminar,
     campoSocio: { ...campoSocio, onChange: cambiarSocio },
-    campoIngreso: { ...campoIngreso, onChange: cambiarIngreso },
     campoValor: { ...campoValor, onChange: cambiarValor, onBlur: formatearValor },
     cancelarNuevo: () => setNuevo(false),
     enviar: handleSubmit(guardar),

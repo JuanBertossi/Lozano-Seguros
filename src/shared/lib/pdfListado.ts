@@ -13,6 +13,8 @@ export interface DocumentoPdf {
   setFontSize: (tamano: number) => void;
   text: (texto: string, x: number, y: number, opciones?: { align: string }) => void;
   autoTable: (opciones: Record<string, unknown>) => void;
+  /** Última tabla dibujada por autoTable (para apilar otra debajo). */
+  lastAutoTable: { finalY: number };
   getNumberOfPages: () => number;
   setPage: (pagina: number) => void;
   save: (archivo: string) => void;

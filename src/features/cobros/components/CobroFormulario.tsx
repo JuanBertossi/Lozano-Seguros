@@ -37,9 +37,9 @@ function FilaConcepto({ concepto, marcado, aplicacion, alternar }: FilaProps) {
   );
 }
 
-export function CobroFormulario({ datos, cerrar }: { datos: DatosCobro; cerrar: () => void }) {
+export function CobroFormulario({ datos, cerrar, soloFavor = false }: { datos: DatosCobro; cerrar: () => void; soloFavor?: boolean }) {
   const dialogoRef = useRef<HTMLDialogElement>(null);
-  const f = useFormularioCobro(datos, cerrar);
+  const f = useFormularioCobro(datos, cerrar, soloFavor);
   const { previa, operacion, pago, valores } = f;
   const elegidas = new Set(valores.seleccionadas);
   const ocupado = operacion.bloqueado || operacion.procesando;

@@ -22,6 +22,7 @@ import { SocioSeguros } from '../features/socios/components/SocioSeguros';
 import { SocioRifas } from '../features/socios/components/SocioRifas';
 import { SocioLoteria } from '../features/socios/components/SocioLoteria';
 import { WhatsAppDialog } from '../features/socios/components/WhatsAppDialog';
+import { DetalleMovimientoDialog } from '../features/socios/components/DetalleMovimientoDialog';
 import { SociosPage } from '../features/socios/views/SociosPage';
 import { SocioDialog } from '../features/socios/components/SocioDialog';
 import { ChequesPage } from '../features/cheques/views/ChequesPage';
@@ -44,7 +45,7 @@ export function App() {
   return (
     <>
       <DashboardPage encabezado={<SocioCabecera />}><SocioDetalle /><SocioJugadas /><SocioSeguros /><SocioRifas /><SocioLoteria /><InicioPage /><TotoPage /><QuiniPage /><LoteriaPage /><QuinielaPage /><RifaPage /><SociosPage /><ChequesPage /><AjustesPage /><ActividadPage /><SegurosPage /></DashboardPage>
-      {ingresado && <><GeneracionQuini /><SocioDialog /><SorteoDialog /><SeguroDialog /><QuiniDialog /><PlanQuiniDialog /><EspecialQuiniDialog /><QuinielaDialog /><VentaDialog /><RifaDialog /><TotoDialog /><TotoPagoDialog /><WhatsAppDialog /><PagoDialog /><CobroDialog /></>}
+      {ingresado && <><GeneracionQuini /><SocioDialog /><SorteoDialog /><SeguroDialog /><QuiniDialog /><PlanQuiniDialog /><EspecialQuiniDialog /><QuinielaDialog /><VentaDialog /><RifaDialog /><TotoDialog /><TotoPagoDialog /><WhatsAppDialog /><DetalleMovimientoDialog /><PagoDialog /><CobroDialog /></>}
       {!ingresado && <LoginPage configurado={Boolean(agencia)} mensaje={mensaje} ingresar={ingresar} />}
     </>
   );

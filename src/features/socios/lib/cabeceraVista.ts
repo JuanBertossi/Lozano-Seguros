@@ -26,9 +26,11 @@ export function presentarCabecera({ socio, usuarios }: FichaSocio, resumen: Resu
     tieneDeuda: !!resumen.deuda,
     favor: moneda(resumen.favor),
     tieneFavor: !!resumen.favor,
-    resultado: resumen.debe ? 'Debe' : resumen.aFavor ? 'Tiene a favor' : 'Al día',
+    resultado: resumen.debe ? 'Total a pagar hoy' : resumen.aFavor ? 'Tiene a favor' : 'Al día',
+    // Cómo se llega al resultado, solo cuando el saldo a favor se descuenta de una deuda.
+    desglose: resumen.deuda && resumen.favor ? `${moneda(resumen.deuda)} de deuda − ${moneda(Math.min(resumen.favor, resumen.deuda))} a favor` : '',
     resultadoMonto: moneda(resumen.debe || resumen.aFavor || 0),
-    resultadoTexto: resumen.debe ? 'Lo que te tiene que pagar hoy' : resumen.aFavor ? 'Se descuenta en el próximo cobro' : 'No debe nada vencido',
+    resultadoTexto: resumen.debe ? 'Lo que tiene que pagar hoy' : resumen.aFavor ? 'Se descuenta en el próximo cobro' : 'No debe nada vencido',
     resultadoDeuda: !!resumen.debe,
     proximo: resumen.proximo ? moneda(resumen.proximo) : '',
     productos: resumen.productos.map((p) => ({
